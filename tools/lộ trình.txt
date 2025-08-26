@@ -1,0 +1,116 @@
+Giai Đoạn 1: Lập Kế Hoạch & Thiết Lập Nền Tảng (1-2 Ngày)
+Mục tiêu: Chuẩn bị môi trường, công cụ, và dữ liệu nền tảng.
+
+Công việc cụ thể:
+Thiết lập dự án GitHub:
+
+Tạo kho lưu trữ (repository) công khai mới, ví dụ: text-rpg-game.
+
+Tạo file .gitignore để loại trừ các file nhạy cảm (.env, node_modules).
+
+Tạo cấu trúc thư mục như đã đề xuất.
+
+Thiết lập Firebase & Firestore:
+
+Tạo dự án mới trên Firebase Console.
+
+Kích hoạt Firestore Database ở chế độ test (sau này sẽ chuyển sang chế độ bảo mật).
+
+Cài đặt Firebase Admin SDK trong thư mục backend.
+
+Xử lý và tải dữ liệu lên Firestore:
+
+Chạy script Python convert_data.py (đã thảo luận trước đó) để chuyển đổi item_define.csv và level_define.csv thành các file JSON.
+
+Viết một script riêng (upload_data.js hoặc tương tự) để đọc các file JSON này và tải toàn bộ dữ liệu lên các collections tương ứng trong Firestore (ví dụ: items và levels).
+
+Lưu trữ khóa API an toàn:
+
+Tạo file .env trong thư mục backend/ để lưu trữ các khóa API của Firebase và Gemini.
+
+Không bao giờ đẩy file .env lên GitHub.
+
+Giai Đoạn 2: Xây Dựng Backend - "Trái Tim" Của Game (3-5 Ngày)
+Mục tiêu: Lập trình các module cốt lõi để xử lý logic game và giao tiếp với các dịch vụ.
+
+Công việc cụ thể:
+Thiết lập máy chủ:
+
+Viết file server.js sử dụng Node.js và Express.
+
+Cấu hình CORS để frontend có thể gọi API.
+
+Phát triển các API Endpoint:
+
+POST /api/user/create: Tạo một nhân vật mới và lưu vào Firestore.
+
+GET /api/game/start: Tải dữ liệu ban đầu của game (trạng thái nhân vật, cốt truyện đầu tiên) từ Firestore.
+
+POST /api/action: Endpoint chính để xử lý lệnh của người chơi.
+
+Nhận yêu cầu ({ "action": "tu luyện", "userId": "..." }).
+
+Xác định hành động và gọi các module tương ứng.
+
+GET /api/character/:userId: Lấy thông tin chỉ số của một nhân vật.
+
+Lập trình Module tương tác với AI:
+
+Viết hàm getAiResponse(prompt) để tạo lời nhắc (prompt) và gửi yêu cầu đến API của Gemini.
+
+Tích hợp hàm này vào logic game để tạo cốt truyện mới, hoặc tên vật phẩm, NPC.
+
+Lập trình Module xử lý thông tin:
+
+Viết các hàm con để tính toán chỉ số, áp dụng vật phẩm, và cập nhật trạng thái nhân vật theo các công thức đã định nghĩa trong function define.txt.
+
+Giai Đoạn 3: Xây Dựng Frontend - "Giao Diện" Của Game (2-3 Ngày)
+Mục tiêu: Tạo giao diện người dùng dựa trên function define.txt và kết nối với backend.
+
+Công việc cụ thể:
+Thiết kế cấu trúc HTML:
+
+Trong public/index.html, tạo các div hoặc section tương ứng với các khung (Khung 1 đến Khung 10) và thêm các id để dễ dàng truy cập bằng JavaScript.
+
+Lập trình JavaScript:
+
+Trong public/main.js, viết các hàm để:
+
+Gửi yêu cầu API đến backend khi người chơi nhập lệnh hoặc thực hiện hành động.
+
+Cập nhật nội dung của Khung 1 (nội dung chính) với các câu chuyện hoặc thông báo mới.
+
+Cập nhật Khung 5 (chỉ số) và Khung 7 (công pháp) với dữ liệu nhận được từ backend.
+
+Sử dụng JavaScript để xử lý các sự kiện click, hiển thị nội dung chi tiết vào Khung 2.
+
+Giai Đoạn 4: Hoàn Thiện & Triển Khai (1-2 Ngày)
+Mục tiêu: Đưa dự án lên mạng và hoạt động ổn định.
+
+Công việc cụ thể:
+Kiểm tra toàn diện:
+
+Kiểm tra tất cả các API endpoint bằng công cụ như Postman.
+
+Thử nghiệm quy trình chơi game từ đầu đến cuối để đảm bảo mọi chức năng hoạt động chính xác.
+
+Triển khai Frontend:
+
+Sử dụng GitHub Pages để host thư mục public.
+
+Triển khai Backend:
+
+Tạo tài khoản Render và kết nối với kho lưu trữ GitHub của bạn.
+
+Cấu hình Render để triển khai dịch vụ web từ thư mục backend/ và thêm các biến môi trường (.env).
+
+Kết nối API:
+
+Trong main.js, cập nhật URL API để trỏ đến endpoint đã được triển khai trên Render.
+
+Ghi Chú Quan Trọng
+Kiểm soát phiên bản: Sử dụng git commit thường xuyên với các tin nhắn mô tả rõ ràng sau mỗi công việc cụ thể.
+
+Bảo mật: Luôn đảm bảo các khóa API được lưu trữ an toàn trong biến môi trường và không bao giờ đưa lên GitHub.
+
+Sử dụng lặp: Hãy hoàn thành từng bước một. Ví dụ, hoàn thành toàn bộ Giai đoạn 1 trước khi chuyển sang Giai đoạn 2. Điều này giúp dự án đi đúng hướng.
